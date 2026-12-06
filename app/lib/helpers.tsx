@@ -1,4 +1,5 @@
 import { ToyLockerUnit } from "../models/ToyLockerUnit"
+import { unitSizes } from "./unitSizes"
 
 export const findCellColor = (units: ToyLockerUnit[], unitNumber: string) => {
   const unit = units.find((u) => u.unitNumber === unitNumber)
@@ -22,6 +23,7 @@ export const findUnitData = (_units: ToyLockerUnit[], unitNumber: string) => {
   return (
     <div>
       <div className="text-md font-bold">{unitNumber}</div>
+      <div className="text-xs">{unitSizes[unitNumber] || ""}</div>
     </div>
   )
 }

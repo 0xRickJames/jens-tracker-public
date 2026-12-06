@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import { unitSizes } from "../lib/unitSizes"
 
 interface Props {
   isOpen: boolean
@@ -15,7 +16,10 @@ const UnitModal: React.FC<Props> = ({ isOpen, onClose, unitNumber }) => {
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50">
       <div className="m-auto max-w-sm rounded-lg bg-slate-500 p-5 text-white">
-        <p className="mb-4 text-lg font-bold">Unit {unitNumber}</p>
+        <p className="mb-4 text-lg font-bold">
+          Unit {unitNumber}
+          {unitSizes[unitNumber] ? ` · ${unitSizes[unitNumber]}` : ""}
+        </p>
         <p className="mb-4 text-sm">
           Tenant name, phone, lock code, and lease dates are not shown.
         </p>
